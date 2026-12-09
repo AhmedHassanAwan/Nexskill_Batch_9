@@ -24,4 +24,4 @@ const AuthSchema = mongoose.Schema({
 })
 
 
-export const Auth = mongoose.model("Auth" , AuthSchema)
+export const User = mongoose.model("Auth" , AuthSchema)
