@@ -3,43 +3,35 @@ import express from 'express';
 import dotenv from 'dotenv';
 import { connectDB } from './config/db.js';
 import { router } from './router/auth.js';
-import dns from "dns";
-import cors from "cors"
+import cors from 'cors';
+import dns from 'dns';
 
-dotenv.config()
+dotenv.config();
 
-const app = express()
+const app = express();
 
-const option = {
-  origin:"http://localhost:5173",
-}
+dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
-app.use(cors(option));
-
-dns.setServers(["1.1.1.1","8.8.8.8"])
-
-
-
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://nexskill-batch-91.vercel.app"
+  ],
+  credentials: true
+}));
 
 app.use(express.json());
 
 connectDB();
 
-app.use("/api" , router)
+app.use("/api", router);
 
+app.get("/", (req, res) => {
+  res.send("Backend is running!");
+});
 
+const port = process.env.PORT || 5000;
 
-
-
-app.get('/', (req, res) => {
-  res.send('Hello World!')
-})
-
-
-const port = process.env.PORT
-
-app.listen(port , ()=>{
-    console.log("server is running" , port);
-      console.log(process.env.MONGODB);
-    
-}) 
+app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
+});
